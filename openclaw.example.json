@@ -1,0 +1,247 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "${OPENCLAW_STATE_DIR}/workspace",
+      "models": {
+        "volcengine-glm/GLM-5.1": {
+          "alias": "GLM"
+        },
+        "bailian/qwen3.6-plus": {}
+      },
+      "model": {
+        "primary": "bailian/qwen3.6-plus"
+      },
+      "contextInjection": "continuation-skip",
+      "bootstrapMaxChars": 10000,
+      "bootstrapTotalMaxChars": 80000,
+      "compaction": {
+        "mode": "safeguard"
+      }
+    },
+    "list": [
+      {
+        "id": "employee01",
+        "name": "员工1",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-employee01",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/employee01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "employee02",
+        "name": "员工2",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-employee02",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/employee02/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "employee03",
+        "name": "员工3",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-employee03",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/employee03/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "sales-01",
+        "name": "销售1",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-sales-01",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/sales-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "delivery-01",
+        "name": "交付1",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-delivery-01",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/delivery-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "management-01",
+        "name": "管理1",
+        "workspace": "${OPENCLAW_STATE_DIR}/workspace-management-01",
+        "agentDir": "${OPENCLAW_STATE_DIR}/agents/management-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "bailian": {
+        "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "${PROVIDER_API_KEY}",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.6-plus",
+            "name": "qwen3.6-plus",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "volcengine-glm": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "apiKey": "${PROVIDER_API_KEY}",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "GLM-5.1",
+            "name": "GLM-5.1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "port": 18789,
+    "bind": "lan",
+    "trustedProxies": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:3000"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "enabled": true,
+      "channelConfigUpdatedAt": "1970-01-01T00:00:00.000Z"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding"
+  },
+  "wizard": {
+    "lastRunAt": "1970-01-01T00:00:00.000Z",
+    "lastRunVersion": "2026.4.21",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.26",
+    "lastTouchedAt": "1970-01-01T00:00:00.000Z"
+  },
+  "auth": {
+    "profiles": {
+      "openai:default": {
+        "provider": "openai",
+        "mode": "api_key"
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "openclaw-weixin",
+      "claude-mem",
+      "openai"
+    ],
+    "entries": {
+      "openai": {
+        "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
+      },
+      "claude-mem": {
+        "enabled": true,
+        "config": {
+          "project": "openclaw",
+          "syncMemoryFile": true,
+          "workerPort": 37702,
+          "observationFeed": {
+            "enabled": true,
+            "channel": "openclaw-weixin",
+            "to": "${OBSERVATION_FEED_TARGET}",
+            "emojis": {
+              "primary": "🦞",
+              "agents": {
+                "employee01": "👨‍💼",
+                "employee02": "👩‍💼",
+                "employee03": "🧑‍💼",
+                "sales-01": "💼",
+                "delivery-01": "🚚",
+                "management-01": "👔"
+              }
+            }
+          }
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      },
+      "memory-core": {
+        "enabled": false
+      },
+      "memory-lancedb": {
+        "enabled": false
+      }
+    },
+    "slots": {
+      "memory": "claude-mem"
+    }
+  }
+}

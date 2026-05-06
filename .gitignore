@@ -1,0 +1,60 @@
+# Runtime state and credentials
+/credentials/
+/identity/
+/devices/
+/agents/
+/subagents/
+/tasks/
+/flows/
+/logs/
+/memory/
+/delivery-queue/
+/canvas/
+/plugins/installs.json
+/exec-approvals.json
+/restart-sentinel.json
+/update-check.json
+
+# OpenClaw local configuration backups and crash recovery files
+/openclaw.json
+/openclaw.json.*
+
+# Agent workspaces and embedded repositories
+/workspace/
+/workspace-*/
+/openclaw-weixin/
+
+# Dependency and build outputs
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Databases and local artifacts
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+*.jsonl
+*.bak
+*.backup*
+*.clobbered.*
+*.tar.gz
+
+# Raw or sensitive knowledge artifacts
+/skills/kb-retriever/knowledge/
+/skills/rag-skill-github/knowledge/other/
+/skills/rag-skill-github/knowledge/**/*.xlsx
+
+# Nested VCS metadata
+**/.git/
+**/.git.openclaw-embedded-*/
+
+# Local environment files and keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
