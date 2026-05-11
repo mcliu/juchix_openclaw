@@ -1,0 +1,248 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/www/openworker/.openclaw/workspace",
+      "models": {
+        "volcengine-glm/GLM-5.1": {
+          "alias": "GLM"
+        },
+        "bailian/qwen3.6-plus": {}
+      },
+      "model": {
+        "primary": "bailian/qwen3.6-plus"
+      },
+      "contextInjection": "continuation-skip",
+      "bootstrapMaxChars": 10000,
+      "bootstrapTotalMaxChars": 80000,
+      "compaction": {
+        "mode": "safeguard"
+      }
+    },
+    "list": [
+      {
+        "id": "employee01",
+        "name": "员工1",
+        "workspace": "/www/openworker/.openclaw/workspace-employee01",
+        "agentDir": "/www/openworker/.openclaw/agents/employee01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "employee02",
+        "name": "员工2",
+        "workspace": "/www/openworker/.openclaw/workspace-employee02",
+        "agentDir": "/www/openworker/.openclaw/agents/employee02/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "employee03",
+        "name": "员工3",
+        "workspace": "/www/openworker/.openclaw/workspace-employee03",
+        "agentDir": "/www/openworker/.openclaw/agents/employee03/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "sales-01",
+        "name": "销售-何锦",
+        "workspace": "/www/openworker/.openclaw/workspace-sales-01",
+        "agentDir": "/www/openworker/.openclaw/agents/sales-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "delivery-01",
+        "name": "交付-李浩铭",
+        "workspace": "/www/openworker/.openclaw/workspace-delivery-01",
+        "agentDir": "/www/openworker/.openclaw/agents/delivery-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      },
+      {
+        "id": "management-01",
+        "name": "管理-张宁健",
+        "workspace": "/www/openworker/.openclaw/workspace-management-01",
+        "agentDir": "/www/openworker/.openclaw/agents/management-01/agent",
+        "skills": [
+          "juchixiang-shared",
+          "kb-retriever",
+          "humanizer-zh"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "bailian": {
+        "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+        "apiKey": "sk-sp-djI.6qIHObfi0ODtKSCdaIK-HimXOekY0m-a4FcBiQLOtIMOuDLPT3F3QsqfGJSARePlHQceWv57sULSbVlj8RXjpLvvP0WH2tJGByWa8dwDctaaooimi0T6QWSkVtP_xTtR5kaUA8BliYNLkZuvPxO3GgAmHrEvRcFp7SItvt1wZ0sCTFWjhWg9SCMCe86MU_9e.MEUCIQCm_VriCtdemEk1nSty8TRf2pKdGiFkMYDw0dZnqKNRsQIgIppH7WymaTNxl7Sr6BqDPBZVziBaH9t68Nob8LuvGVs",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.6-plus",
+            "name": "qwen3.6-plus",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "volcengine-glm": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "apiKey": "98846951-61d2-4351-9a83-b8a2171cfc11",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "GLM-5.1",
+            "name": "GLM-5.1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "2244bea0ad70c742023e7d6ce270f659cdabc9022a426733"
+    },
+    "port": 18789,
+    "bind": "lan",
+    "trustedProxies": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "http://103.148.151.201:33338",
+        "*"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "enabled": true,
+      "channelConfigUpdatedAt": "2026-04-30T02:16:00.372Z"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding"
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-22T08:08:45.909Z",
+    "lastRunVersion": "2026.4.21",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.26",
+    "lastTouchedAt": "2026-04-29T10:03:28.051Z"
+  },
+  "auth": {
+    "profiles": {
+      "openai:default": {
+        "provider": "openai",
+        "mode": "api_key"
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "openclaw-weixin",
+      "claude-mem",
+      "openai"
+    ],
+    "entries": {
+      "openai": {
+        "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
+      },
+      "claude-mem": {
+        "enabled": true,
+        "config": {
+          "project": "openclaw",
+          "syncMemoryFile": true,
+          "workerPort": 37702,
+          "observationFeed": {
+            "enabled": true,
+            "channel": "openclaw-weixin",
+            "to": "o9cq807Mptq8uwHFL951ql1GG1OI@im.wechat",
+            "emojis": {
+              "primary": "🦞",
+              "agents": {
+                "employee01": "👨‍💼",
+                "employee02": "👩‍💼",
+                "employee03": "🧑‍💼",
+                "sales-01": "💼",
+                "delivery-01": "🚚",
+                "management-01": "👔"
+              }
+            }
+          }
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      },
+      "memory-core": {
+        "enabled": false
+      },
+      "memory-lancedb": {
+        "enabled": false
+      }
+    },
+    "slots": {
+      "memory": "claude-mem"
+    }
+  }
+}

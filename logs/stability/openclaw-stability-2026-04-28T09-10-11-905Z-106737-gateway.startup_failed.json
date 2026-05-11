@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "generatedAt": "2026-04-28T09:10:11.905Z",
+  "reason": "gateway.startup_failed",
+  "process": {
+    "pid": 106737,
+    "platform": "linux",
+    "arch": "x64",
+    "node": "22.22.2",
+    "uptimeMs": 83564
+  },
+  "host": {
+    "hostname": "<redacted-hostname>"
+  },
+  "error": {
+    "name": "Error",
+    "code": "ERR_MODULE_NOT_FOUND"
+  },
+  "snapshot": {
+    "generatedAt": "2026-04-28T09:10:11.906Z",
+    "capacity": 1000,
+    "count": 0,
+    "dropped": 0,
+    "events": [],
+    "summary": {
+      "byType": {}
+    }
+  }
+}

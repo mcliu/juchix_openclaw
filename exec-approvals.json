@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/home/openworker/.openclaw/exec-approvals.sock",
+    "token": "wJAWNYS3J5M1d0_NKJWN8yr8CC1avHiq"
+  },
+  "defaults": {},
+  "agents": {}
+}

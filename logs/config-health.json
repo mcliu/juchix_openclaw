@@ -1,0 +1,70 @@
+{
+  "entries": {
+    "/home/openworker/.openclaw/openclaw.json": {
+      "lastKnownGood": {
+        "hash": "c5f9de295b53eaa364b37b80fd107d8d106c5e08b24185112ddcd2fbb28c6e41",
+        "bytes": 6447,
+        "mtimeMs": 1777512953619.9492,
+        "ctimeMs": 1777512953619.9492,
+        "dev": "2049",
+        "ino": "2386459",
+        "mode": 384,
+        "nlink": 1,
+        "uid": 1002,
+        "gid": 1002,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-04-30T01:39:55.394Z"
+      },
+      "lastObservedSuspiciousSignature": null,
+      "lastPromotedGood": {
+        "hash": "6e1b9cb4c9d27dc5ead07cbf72923825643b2c32d15fbda6abb79a0024a7d17d",
+        "bytes": 6447,
+        "mtimeMs": 1777510259273.1565,
+        "ctimeMs": 1777510259273.1565,
+        "dev": "2049",
+        "ino": "2386459",
+        "mode": 33152,
+        "nlink": 1,
+        "uid": 1002,
+        "gid": 1002,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-04-30T00:53:04.985Z"
+      }
+    },
+    "/www/openworker/.openclaw/openclaw.json": {
+      "lastKnownGood": {
+        "hash": "5160285f531b41d44240ad987d8479b65cecb003dd9b753d45b73e725e05c0b2",
+        "bytes": 6447,
+        "mtimeMs": 1777530163063.7803,
+        "ctimeMs": 1777530163063.7803,
+        "dev": "2049",
+        "ino": "2386459",
+        "mode": 384,
+        "nlink": 1,
+        "uid": 1002,
+        "gid": 1002,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-04-30T06:22:43.757Z"
+      },
+      "lastObservedSuspiciousSignature": null,
+      "lastPromotedGood": {
+        "hash": "9f794fcd8895b613cebf2a60ac17b8c3a323dd7d970811ceda0b95fa18ccb4d2",
+        "bytes": 6447,
+        "mtimeMs": 1777515360370.7988,
+        "ctimeMs": 1777515360370.7988,
+        "dev": "2049",
+        "ino": "2386459",
+        "mode": 33152,
+        "nlink": 1,
+        "uid": 1002,
+        "gid": 1002,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-04-30T02:42:18.969Z"
+      }
+    }
+  }
+}

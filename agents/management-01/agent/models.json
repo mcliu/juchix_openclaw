@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "bailian": {
+      "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "apiKey": "sk-sp-djI.6qIHObfi0ODtKSCdaIK-HimXOekY0m-a4FcBiQLOtIMOuDLPT3F3QsqfGJSARePlHQceWv57sULSbVlj8RXjpLvvP0WH2tJGByWa8dwDctaaooimi0T6QWSkVtP_xTtR5kaUA8BliYNLkZuvPxO3GgAmHrEvRcFp7SItvt1wZ0sCTFWjhWg9SCMCe86MU_9e.MEUCIQCm_VriCtdemEk1nSty8TRf2pKdGiFkMYDw0dZnqKNRsQIgIppH7WymaTNxl7Sr6BqDPBZVziBaH9t68Nob8LuvGVs",
+      "auth": "api-key",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "qwen3.6-plus",
+          "name": "qwen3.6-plus",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 128000,
+          "maxTokens": 8192
+        }
+      ]
+    }
+  }
+}

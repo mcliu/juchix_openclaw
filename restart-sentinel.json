@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "payload": {
+    "kind": "update",
+    "status": "ok",
+    "ts": 1777992656034,
+    "sessionKey": "agent:sales-01:main",
+    "message": null,
+    "doctorHint": "Run: openclaw doctor --non-interactive",
+    "stats": {
+      "mode": "npm",
+      "root": "/home/openworker/.npm-global/lib/node_modules/openclaw",
+      "before": {
+        "version": "2026.4.26"
+      },
+      "after": {
+        "version": "2026.5.4"
+      },
+      "steps": [
+        {
+          "name": "global update",
+          "command": "npm i -g --prefix /home/openworker/.npm-global/lib/node_modules/.openclaw-update-stage-P5NARF openclaw@latest --no-fund --no-audit --loglevel=error",
+          "cwd": "/www/openworker/npm-global/.npm-global/lib/node_modules/openclaw",
+          "durationMs": 107035,
+          "log": {
+            "stdoutTail": "\nadded 559 packages in 2m",
+            "stderrTail": "npm notice\nnpm notice New major version of npm available! 10.9.7 -> 11.13.0\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.13.0\nnpm notice To update run: npm install -g npm@11.13.0\nnpm notice",
+            "exitCode": 0
+          }
+        },
+        {
+          "name": "global install swap",
+          "command": "swap /home/openworker/.npm-global/lib/node_modules/.openclaw-update-stage-P5NARF/lib/node_modules/openclaw -> /home/openworker/.npm-global/lib/node_modules/openclaw",
+          "cwd": "/home/openworker/.npm-global/lib/node_modules",
+          "durationMs": 3693,
+          "log": {
+            "stdoutTail": "replaced openclaw",
+            "stderrTail": null,
+            "exitCode": 0
+          }
+        }
+      ],
+      "reason": null,
+      "durationMs": 111832
+    }
+  }
+}

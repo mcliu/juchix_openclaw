@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "profiles": {
+    "openai:default": {
+      "type": "api_key",
+      "provider": "openai",
+      "key": "sk-txRwjq6wxog9awKcL7NyIiAMr709Z9Kqr66jHi1jlHOYNcuq"
+    }
+  }
+}

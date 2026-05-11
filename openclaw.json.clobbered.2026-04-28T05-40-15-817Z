@@ -1,0 +1,179 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/home/openworker/.openclaw/workspace",
+      "models": {
+        "volcengine-glm/GLM-5.1": {
+          "alias": "GLM"
+        }
+      },
+      "model": {
+        "primary": "volcengine-glm/GLM-5.1"
+      },
+      "contextInjection": "continuation-skip",
+      "bootstrapMaxChars": 10000,
+      "bootstrapTotalMaxChars": 80000,
+      "compaction": {
+        "mode": "safeguard"
+      }
+    },
+    "list": [
+      {
+        "id": "employee01",
+        "name": "员工 01",
+        "workspace": "/home/openworker/.openclaw/workspace-employee01",
+        "agentDir": "/home/openworker/.openclaw/agents/employee01/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      },
+      {
+        "id": "employee02",
+        "name": "员工 02",
+        "workspace": "/home/openworker/.openclaw/workspace-employee02",
+        "agentDir": "/home/openworker/.openclaw/agents/employee02/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      },
+      {
+        "id": "employee03",
+        "name": "员工 03",
+        "workspace": "/home/openworker/.openclaw/workspace-employee03",
+        "agentDir": "/home/openworker/.openclaw/agents/employee03/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      },
+      {
+        "id": "sales-01",
+        "name": "销售-何锦",
+        "workspace": "/home/openworker/.openclaw/workspace-sales-01",
+        "agentDir": "/home/openworker/.openclaw/agents/sales-01/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      },
+      {
+        "id": "delivery-01",
+        "name": "交付-李浩铭",
+        "workspace": "/home/openworker/.openclaw/workspace-delivery-01",
+        "agentDir": "/home/openworker/.openclaw/agents/delivery-01/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      },
+      {
+        "id": "management-01",
+        "name": "管理-张宁健",
+        "workspace": "/home/openworker/.openclaw/workspace-management-01",
+        "agentDir": "/home/openworker/.openclaw/agents/management-01/agent",
+        "skills": [
+          "juchixiang-shared"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "volcengine-glm": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "apiKey": "98846951-61d2-4351-9a83-b8a2171cfc11",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "GLM-5.1",
+            "name": "GLM-5.1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "2244bea0ad70c742023e7d6ce270f659cdabc9022a426733"
+    },
+    "port": 18789,
+    "bind": "lan",
+    "trustedProxies": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "http://103.148.151.201:33338",
+        "*"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "enabled": true,
+      "channelConfigUpdatedAt": "2026-04-27T11:14:54.723Z"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "coding"
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-22T08:08:45.909Z",
+    "lastRunVersion": "2026.4.21",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.21",
+    "lastTouchedAt": "2026-04-22T16:04:38.889Z"
+  },
+  "plugins": {
+    "entries": {
+      "openai": {
+        "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "openclaw-weixin": {
+        "source": "path",
+        "sourcePath": "/home/openworker/openclaw-weixin",
+        "installPath": "/home/openworker/.openclaw/extensions/openclaw-weixin",
+        "version": "2.1.7",
+        "installedAt": "2026-04-22T11:42:01.357Z"
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "openai:default": {
+        "provider": "openai",
+        "mode": "api_key"
+      }
+    }
+  }
+}
